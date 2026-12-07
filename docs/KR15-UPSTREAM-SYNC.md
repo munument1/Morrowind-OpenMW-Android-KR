@@ -6,3 +6,7 @@
 - Preserve 19 Korean engine patches, the legacy /omw migration guard, existing app ID and release certificate, NDK r27d and 16 KiB verification. VersionCode 5120.
 - Korean launcher and cheat locale updated. Update check only considers non-prerelease Korean releases with permanent APK assets.
 - Windows KR13.2.3 data synchronization and device installation/save tests remain separate gates. Do not change published release metadata or publish until signed artifact, data, upgrade and functional tests have been reviewed.
+
+## Cloud build
+
+The KR15 workflow builds and verifies signed APK and translation data as separate Actions artifacts; no release is automatically published. The data job checks the pinned Android KR14 and Windows KR13.2.3 archives, one Bloodmoon dialogue response and three additional records, plus unchanged Android members. Device QA remains unverified.

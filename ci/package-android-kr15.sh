@@ -131,7 +131,7 @@ cp -a "$EXTRACTED/assets/libopenmw/resources/vfs/fonts/." source/app/src/main/as
 (
   cd source
   chmod +x gradlew
-  ./gradlew --no-daemon :app:testMainlineDebugUnitTest --tests file.IniConverterTest
+  ./gradlew --no-daemon :app:testMainlineDebugUnitTest
   # Permanent release must NOT ship a debuggable Android build.
   ./gradlew --no-daemon :app:assembleMainlineRelease
 )
