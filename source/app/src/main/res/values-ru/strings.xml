@@ -21,6 +21,9 @@
     <string name="pref_shadersDir_default">none</string>
     <string name="pref_gamma">Гамма</string>
     <string name="pref_uiScaling">Масштаб интерфейса</string>
+    <string name="pref_font_size">Размер шрифта</string>
+    <string name="pref_truetype_fonts_title">Чёткие шрифты</string>
+    <string name="pref_truetype_fonts_summary">Чёткие шрифты любого размера. Нужны для размеров больше 18.</string>
     <string name="uiScaling_auto">Авто (%1$.2f)</string>
     <string name="pref_screen_keeper">Не выключать экран</string>
     <string name="pref_touchpadSensitivity">Чувствительность виртуальной сенсорной панели</string>
@@ -30,6 +33,8 @@
     <string name="action_reset_screen_controls">Сбросить экранное управление</string>
     <string name="action_show_screen_controls">Экранное управление</string>
     <string name="pref_hide_controls">Скрыть экранные кнопки</string>
+    <string name="pref_handheld_mode_title">Портативный режим</string>
+    <string name="pref_handheld_mode_summary">Для встроенного управления: без экранных кнопок, L1 — радиальное меню, R1 — дневник, Select — отдых.</string>
     <string name="config_was_reset">Статическая конфигурация сброшена к значениям по умолчанию</string>
     <string name="user_config_was_reset">Конфигурация пользователя сброшена к значениям по умолчанию</string>
     <string name="user_resources_was_reset">Пользовательские ресурсы сброшены к значениям по умолчанию</string>
@@ -182,9 +187,154 @@
     <string name="sdl_exit">Выйти</string>
     <string name="sdl_start_error">При запуске приложения произошла ошибка. Повторите попытку и/или переустановите приложение.\n\nОшибка: %1$s</string>
     <string name="navmesh_generating_cache">СОЗДАНИЕ КЭША NAVMESH</string>
-    <string name="pref_font_size">Размер шрифта</string>
-    <string name="pref_truetype_fonts_title">Чёткие шрифты</string>
-    <string name="pref_truetype_fonts_summary">Использовать шрифты TrueType из OpenMW вместо оригинальных растровых. Они остаются чёткими при любом размере шрифта и масштабе интерфейса и нужны для размеров больше 18.</string>
-    <string name="pref_handheld_mode_title">Портативный режим</string>
-    <string name="pref_handheld_mode_summary">Для устройств со встроенным управлением. Скрывает экранные кнопки. Удерживайте L1 для радиального меню. R1 открывает дневник. Select — отдых, а в текстовом поле открывает клавиатуру Android. L3 показывает курсор в меню. Удерживайте Select и нажмите L3 или R3 для оверлея производительности.</string>
+
+    <!-- Game folder validation -->
+    <string name="game_files_checking">Проверка файлов игры…</string>
+    <string name="game_files_selection_unchanged">Предыдущий выбор не изменён.</string>
+    <string name="game_files_storage_unavailable_title">Хранилище недоступно</string>
+    <string name="game_files_storage_unavailable_message">Хранилище с папкой игры сейчас недоступно:\n%1$s\n\nВставьте SD-карту или дождитесь, пока Android её подключит. Сохранённый выбор не удаляется.</string>
+    <string name="game_files_folder_not_found_title">Папка не найдена</string>
+    <string name="game_files_folder_not_found_message">Папка игры не найдена:\n%1$s\n\nВозможно, она была перемещена или переименована. Если она находится на SD-карте, проверьте, вставлена ли карта.</string>
+    <string name="game_files_access_denied_title">Нет доступа на чтение</string>
+    <string name="game_files_access_denied_message">OpenMW не может прочитать этот файл или папку:\n%1$s\n\nПроверьте в настройках приложения, предоставлен ли доступ к хранилищу. Если доступ предоставлен, это устройство не разрешает прямой доступ к этому расположению; в этом случае скопируйте файлы игры во внутреннюю память.</string>
+    <string name="game_files_missing_message">В выбранной папке отсутствует:\n%1$s\n\nВыберите папку, содержащую файл «Morrowind.ini» и каталог «Data Files».</string>
+    <string name="game_files_read_failed_title">Ошибка чтения</string>
+    <string name="game_files_read_failed_message">Не удалось прочитать файл:\n%1$s\n(%2$s)</string>
+
+    <!-- Перенос старого места хранения -->
+    <string name="legacy_storage_migration_progress">Перенос сохранений и настроек в новое место хранения…</string>
+    <string name="legacy_storage_migration_done_title">Сохранения перенесены</string>
+    <string name="legacy_storage_migration_conflicts_message">Некоторые файлы были и в старом, и в новом месте. Файлы в новом месте сохранены; отличающиеся старые версии сохранены здесь:\n%1$s</string>
+    <string name="legacy_storage_migration_failed_title">Сохранения не перенесены</string>
+    <string name="legacy_storage_migration_no_space_message">Не удалось перенести сохранения и настройки из\n%1$s\nтак как требуется %2$s свободного места. Старая папка не изменена. Освободите место и перезапустите OpenMW, чтобы повторить попытку.</string>
+    <string name="legacy_storage_migration_failed_message">Не удалось перенести сохранения и настройки из\n%1$s\n(%2$s). Старая папка не изменена. Перезапустите OpenMW, чтобы повторить попытку.</string>
+
+    <!-- Saves folder and swipe to look -->
+    <string name="user_data_dir_title">Папка сохранений</string>
+    <string name="user_data_dir_default_summary">По умолчанию (память приложения)</string>
+    <string name="user_data_dir_hint">Сохранения и settings.cfg, например для Syncthing.</string>
+    <string name="user_data_dir_choose">Выбрать папку…</string>
+    <string name="user_data_dir_use_default">Использовать папку приложения</string>
+    <string name="user_data_dir_copying">Копирование сохранений и настроек…</string>
+    <string name="user_data_dir_changed_message">Сохранения, скриншоты и настройки (папка config с settings.cfg) теперь хранятся здесь:\n%1$s\n\nСкопировано файлов из прежней папки: %2$d. Существующие файлы не заменены, прежняя папка не изменена.\n\nСовет: исключите navmesh.db из синхронизации, это большой файл кэша.</string>
+    <string name="user_data_dir_error_title">Папка сохранений не изменена</string>
+    <string name="user_data_dir_error_message">OpenMW не может записывать в эту папку:\n%1$s\n(%2$s)\n\nПо-прежнему используется прежняя папка сохранений.</string>
+    <string name="user_data_dir_unavailable">Папка сохранений недоступна или защищена от записи:\n%1$s\n\nВставьте носитель, проверьте разрешение на доступ к памяти или выберите другую папку в лаунчере.</string>
+    <string name="pref_cheats_enabled_title">Включить читы</string>
+    <string name="pref_cheats_enabled_summary">Страница «Читы» в игре (Параметры &gt; Скрипты) для получения золота.</string>
+
+    <!-- Launcher home screen -->
+    <string name="launcher_play">Играть</string>
+    <string name="launcher_up_to_date">Актуально</string>
+    <string name="launcher_update">Обновить</string>
+    <string name="launcher_section_game_data">Данные игры</string>
+    <string name="launcher_section_settings">Настройки</string>
+    <string name="launcher_game_data_title">Morrowind</string>
+    <string name="launcher_status_found">Найдено</string>
+    <string name="launcher_status_missing">Не найдено</string>
+    <string name="launcher_status_not_chosen">Не выбрано</string>
+    <string name="launcher_game_data_not_chosen">Выберите папку, в которой есть Data Files и Morrowind.ini.</string>
+    <string name="launcher_choose_folder">Выбрать папку</string>
+    <string name="launcher_tile_game_settings_summary">Геймплей, движок, дополнительно</string>
+    <string name="launcher_tile_graphics">Графика и производительность</string>
+    <string name="launcher_tile_graphics_summary">Разрешение, шейдеры, частота кадров</string>
+    <string name="launcher_tile_controls">Управление</string>
+    <string name="launcher_tile_controls_summary">Контроллер, сенсор, портативный режим</string>
+    <string name="launcher_tile_audio">Звук</string>
+    <string name="launcher_tile_audio_summary">Эффект Доплера, позиция слушателя</string>
+    <string name="launcher_tile_mods">Моды</string>
+    <string name="launcher_tile_mods_summary">Плагины, порядок загрузки, растительность</string>
+    <string name="launcher_tile_help">Справка</string>
+    <string name="launcher_tile_help_summary">О программе, сброс, GitHub</string>
+    <string name="launcher_hint_navigate">Крестовина: навигация · A: выбор</string>
+    <string name="launcher_hint_play">START: играть</string>
+    <string name="launcher_help_github">Проект на GitHub</string>
+    <string name="launcher_back">‹ Назад</string>
+    <string name="launcher_hint_back_play">B: назад · START: играть</string>
+    <string name="launcher_on">Вкл</string>
+    <string name="launcher_off">Выкл</string>
+    <string name="launcher_section_onscreen">Расположение экранных кнопок</string>
+    <string name="launcher_section_areas">Разделы</string>
+    <string name="launcher_gs_game_mechanics_summary">Бой, спутники, сохранения</string>
+    <string name="launcher_gs_visuals_summary">Дальний ландшафт, шейдеры, туман</string>
+    <string name="launcher_gs_shadows_summary">Тени, качество, дальность</string>
+    <string name="launcher_gs_animations_summary">Движение и не только</string>
+    <string name="launcher_gs_interface_summary">Шрифты, подсказки, карта</string>
+    <string name="launcher_gs_engine_summary">Растительность, навмеш, потоки</string>
+    <string name="launcher_gs_advanced_summary">Сохранения, язык, читы, запуск</string>
+    <string name="launcher_auto_search">Автоматически</string>
+    <string name="launcher_auto_search_summary">Искать везде…</string>
+    <string name="launcher_auto_searching">Поиск данных игры на всех дисках…</string>
+    <string name="launcher_auto_none_title">Данные игры не найдены</string>
+    <string name="launcher_auto_none_message">Папка Morrowind (с Morrowind.ini и папкой «Data Files») не найдена ни на одном диске. Скопируйте данные игры на устройство или выберите папку кнопкой «Выбрать папку».</string>
+    <string name="launcher_auto_pick">Какие данные игры использовать?</string>
+    <string name="launcher_encoding_summary">Кодировка вашего издания Morrowind: кириллица для русского, латиница для английского, немецкого и других, центрально- и восточноевропейская для польского.</string>
+    <string name="pref_right_look_title">Обзор</string>
+    <string name="pref_right_look_summary">Правый стик: стик на экране. Область свайпа: без стика, проведите по свободному месту.</string>
+    <string name="launcher_hint_values">L1/R1: изменить</string>
+    <string-array name="pref_right_look_entries">
+        <item>Правый стик</item>
+        <item>Область свайпа</item>
+    </string-array>
+    <string name="launcher_group_balance">Баланс</string>
+    <string name="launcher_group_movement">Движение</string>
+    <string name="launcher_group_combat">Бой</string>
+    <string name="launcher_group_followers">Спутники</string>
+    <string name="launcher_group_merchants">Торговцы</string>
+    <string name="launcher_group_npcs">NPC</string>
+    <string name="launcher_group_gameplay">Геймплей</string>
+    <string name="launcher_group_quicksave">Быстрые сохранения</string>
+    <string name="launcher_group_paging">Подгрузка</string>
+    <string name="launcher_group_physics">Физика</string>
+    <string name="launcher_group_shader_options">Шейдеры</string>
+    <string name="launcher_group_fog">Туман</string>
+    <string name="launcher_group_processing">Постобработка</string>
+    <string name="launcher_group_shadows">Тени</string>
+    <string name="launcher_group_shadow_types">Типы теней</string>
+    <string name="launcher_group_shadow_options">Настройки теней</string>
+    <string name="launcher_group_animation_types">Типы анимаций</string>
+    <string name="launcher_group_transitions">Переходы</string>
+    <string name="launcher_group_font">Шрифт</string>
+    <string name="launcher_group_owned">Владение</string>
+    <string name="launcher_group_info">Информация</string>
+    <string name="launcher_group_design">Оформление</string>
+    <string name="launcher_group_zoom">Масштаб</string>
+    <string name="launcher_group_groundcover">Растительность</string>
+    <string name="launcher_group_meshes">Сетки</string>
+    <string name="launcher_group_threads">Потоки</string>
+    <string name="launcher_group_framerate">Частота кадров</string>
+    <string name="launcher_group_resolution">Разрешение</string>
+    <string name="launcher_group_display">Экран</string>
+    <string name="launcher_group_shader">Шейдеры</string>
+    <string name="launcher_group_interface">Интерфейс</string>
+    <string name="launcher_group_controls">Управление</string>
+    <string name="launcher_group_onscreen">Экранные кнопки</string>
+    <string name="launcher_group_sound">Звук</string>
+    <string name="launcher_group_saves">Сохранения</string>
+    <string name="launcher_group_language">Язык</string>
+    <string name="launcher_group_cheats">Читы</string>
+    <string name="launcher_group_start">Запуск</string>
+    <string name="pref_left_move_title">Движение</string>
+    <string name="pref_left_move_summary">Левый стик: центр там, где палец коснулся его области. Свободный: касайтесь в любом месте левой половины экрана. Фиксированный: центр всегда в середине области.</string>
+    <string-array name="pref_left_move_entries">
+        <item>Левый стик</item>
+        <item>Левый стик (свободный)</item>
+        <item>Левый стик (фиксированный)</item>
+    </string-array>
+    <string name="btn_custom_key_add">Своя кнопка +</string>
+    <string name="btn_custom_key_edit">Изменить кнопку</string>
+    <string name="custom_key_select_first">Сначала коснитесь своей кнопки.</string>
+    <string name="custom_key_label_hint">пусто = имя клавиши</string>
+    <string name="custom_key_key">Клавиша</string>
+    <string name="custom_key_label">Надпись</string>
+    <string name="custom_key_icon">Значок</string>
+    <string name="custom_key_delete">Удалить</string>
+    <string name="custom_key_menus">Показывать в меню (например, для назначения в настройках мода)</string>
+    <string name="gs_best_attack_mode_title">Лучший удар по</string>
+    <string name="gs_best_attack_mode_summary">Какой удар (режущий, рубящий, колющий) используется, когда в настройках игры включён лучший удар.</string>
+    <string-array name="gs_best_attack_mode_entries">
+        <item>Среднему (OpenMW)</item>
+        <item>Наибольшему максимальному урону</item>
+        <item>Наибольшему минимальному урону (оригинал)</item>
+    </string-array>
 </resources>

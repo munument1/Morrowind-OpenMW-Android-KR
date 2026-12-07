@@ -72,6 +72,9 @@ open class OscElement(
 
     var view: View? = null
 
+    /** True while the element is shown in the layout editor. */
+    protected var configuring = false
+
     /**
      * Creates a View object for this element.
      * The object should have a custom OnTouchListener which performs the desired action.
@@ -99,6 +102,7 @@ open class OscElement(
     }
 
     fun placeConfigurable(target: RelativeLayout, listener: View.OnTouchListener) {
+        configuring = true
         place(target)
         view?.setOnTouchListener(listener)
         view?.visibility = View.VISIBLE
@@ -120,7 +124,7 @@ open class OscElement(
         savePrefs()
     }
 
-    fun updateView() {
+    open fun updateView() {
         val v = view ?: return
 
         val realScreenWidth = (v.parent as View).width
@@ -249,12 +253,32 @@ class OscJoystickLeft(
     private val stick: Int
 ) : OscElement(uniqueId, "", visibility, defaultX, defaultY, defaultSize) {
 
+    private var mode = LeftMove.STICK
+
     override fun makeView(ctx: Context) {
+        mode = LeftMove.mode(PreferenceManager.getDefaultSharedPreferences(ctx))
         val v = JoystickLeft(ctx)
         v.setStick(stick)
         v.tag = this
+        v.fixedCenter = mode == LeftMove.FIXED
 
         view = v
+    }
+
+    /**
+     * The free stick takes the whole left half of the screen and appears where the
+     * finger lands; it keeps the size set in the layout editor. The editor itself
+     * shows the usual field, so size and opacity stay adjustable.
+     */
+    override fun updateView() {
+        super.updateView()
+        val v = view as? JoystickLeft ?: return
+        if (mode != LeftMove.FREE || configuring)
+            return
+        val parent = v.parent as? View ?: return
+        v.stickSize = v.layoutParams.width
+        v.showIdle = false
+        v.layoutParams = RelativeLayout.LayoutParams(parent.width / 2, parent.height)
     }
 
 }
@@ -276,6 +300,44 @@ class OscJoystickRight(
         view = v
     }
 
+}
+
+/**
+ * A button added by the player in the layout editor: holds [CustomKeys.CustomKey.keyCode]
+ * down while touched. Shows its icon, or its label on a round button.
+ */
+class OscKeyButton(val key: CustomKeys.CustomKey) :
+    OscElement(key.id, "", if (key.menus) OscVisibility.ESSENTIAL else OscVisibility.NORMAL,
+        VIRTUAL_SCREEN_WIDTH / 2 - CONTROL_DEFAULT_SIZE / 2, 120) {
+
+    @SuppressLint("ClickableViewAccessibility")
+    override fun makeView(ctx: Context) {
+        val icon = CustomKeys.iconRes(key.icon)
+        val v: View = if (icon != null) {
+            ImageView(ctx).apply {
+                setImageResource(icon)
+                scaleType = ImageView.ScaleType.FIT_XY
+            }
+        } else {
+            android.widget.TextView(ctx).apply {
+                text = key.label.ifBlank { CustomKeys.keyName(key.keyCode) }
+                setTextColor(Color.WHITE)
+                gravity = android.view.Gravity.CENTER
+                maxLines = 1
+                androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(
+                    this, 8, 28, 1, android.util.TypedValue.COMPLEX_UNIT_SP)
+                setPadding(6, 6, 6, 6)
+                background = android.graphics.drawable.GradientDrawable().apply {
+                    shape = android.graphics.drawable.GradientDrawable.OVAL
+                    setColor(0x66000000)
+                    setStroke(4, Color.LTGRAY)
+                }
+            }
+        }
+        v.setOnTouchListener(ButtonTouchListener(key.keyCode, false))
+        v.tag = this
+        view = v
+    }
 }
 
 open class OscHiddenButton(
@@ -356,6 +418,10 @@ class Osc {
     private val btnTopToggle = OscCustomButton("toggle", "toggle.png", OscVisibility.NULL,
         R.drawable.toggle, 0, 0) { toggleTopControls() }
 
+    // Escape: opens the menu and, pressed again, closes it.
+    private val pauseButton = OscImageButton("pause", "pause.png", OscVisibility.ESSENTIAL,
+        R.drawable.pause, 940, 0, KeyEvent.KEYCODE_ESCAPE)
+
     private val joystickLeft = OscJoystickLeft("joystickLeft", OscVisibility.NORMAL,
         JOYSTICK_OFFSET, 400, JOYSTICK_SIZE, 0)
     private val joystickRight = OscJoystickRight("joystickRight", OscVisibility.ESSENTIAL,
@@ -371,8 +437,7 @@ class Osc {
             R.drawable.inventory, 940, 95, 3, true),
         OscImageButton("crouch", "sneak.png", OscVisibility.NORMAL,
                 R.drawable.sneak, 940 - TOP_BAR_SPACING, 0, 113),
-        OscImageButton("pause", "pause.png", OscVisibility.ESSENTIAL,
-            R.drawable.pause, 940, 0, KeyEvent.KEYCODE_ESCAPE),
+        pauseButton,
         OscImageButton("magic", "toggle_magic.png", OscVisibility.NORMAL,
             R.drawable.toggle_magic, 940, 450, KeyEvent.KEYCODE_R),
         OscImageButton("weapon", "toggle_weapon.png", OscVisibility.NORMAL,
@@ -440,13 +505,53 @@ class Osc {
         elements.addAll(topButtons)
     }
 
+    private val keyButtons = arrayListOf<OscKeyButton>()
+
+    /** Adds the player's own buttons, once, from the settings. */
+    private fun loadKeyButtons(ctx: Context) {
+        if (keyButtons.isNotEmpty())
+            return
+        CustomKeys.load(PreferenceManager.getDefaultSharedPreferences(ctx)).forEach {
+            val button = OscKeyButton(it)
+            keyButtons += button
+            elements.add(button)
+        }
+    }
+
+    /** Places a new or changed own button in the layout editor. */
+    fun addKeyButton(target: RelativeLayout, listener: View.OnTouchListener, key: CustomKeys.CustomKey): OscKeyButton {
+        removeKeyButton(target, key.id, forget = false)
+        val button = OscKeyButton(key)
+        keyButtons += button
+        elements.add(button)
+        button.placeConfigurable(target, listener)
+        button.loadPrefs(target.context)
+        return button
+    }
+
+    /** Takes an own button out of the layout editor; [forget] also drops its position. */
+    fun removeKeyButton(target: RelativeLayout, id: String, forget: Boolean) {
+        val button = keyButtons.firstOrNull { it.uniqueId == id } ?: return
+        button.view?.let { target.removeView(it) }
+        if (forget)
+            button.resetPrefs(target.context)
+        keyButtons.remove(button)
+        elements.remove(button)
+    }
+
     fun placeElements(target: RelativeLayout) {
         val prefs = PreferenceManager.getDefaultSharedPreferences(target.context)
+        loadKeyButtons(target.context)
         val showQp = prefs.getBoolean("pref_show_qp", false)
         val showFn = prefs.getBoolean("pref_show_fn", false)
         val alwaysShowTop = prefs.getBoolean("pref_always_show_top_bar", false)
 
+        val swipeLook = RightLook.isSwipe(prefs)
+
         for (element in elements) {
+            // Swiping on the free screen replaces the right stick.
+            if (swipeLook && element == joystickRight)
+                continue
             if (!showQp && (element == qp || quickButtons.contains(element)))
                 continue
             if (!showFn && (element == fn || fnButtons.contains(element)))
@@ -501,6 +606,12 @@ class Osc {
         // If keyboard or mouse-mode or both, then hide everything
         if (keyboardVisible || mouseVisible) {
             setVisibility(OscVisibility.NULL.v)
+            // In mouse mode (also the "Touch" mouse mode while a menu is open) the
+            // pause button stays, so the menu can be closed again with it.
+            if (!keyboardVisible) {
+                pauseButton.view?.visibility = View.VISIBLE
+                keyButtons.filter { it.key.menus }.forEach { it.view?.visibility = View.VISIBLE }
+            }
         } else {
             if (SDLActivity.isMouseShown() == 0)
                 setVisibility(OscVisibility.ESSENTIAL.v or OscVisibility.NORMAL.v)
@@ -515,6 +626,7 @@ class Osc {
     }
 
     fun placeConfigurableElements(target: RelativeLayout, listener: View.OnTouchListener) {
+        loadKeyButtons(target.context)
         for (element in elements) {
             element.placeConfigurable(target, listener)
             element.loadPrefs(target.context)

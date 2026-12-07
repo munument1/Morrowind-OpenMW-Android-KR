@@ -21,6 +21,9 @@
     <string name="pref_shadersDir_default">none</string>
     <string name="pref_gamma">Gamma</string>
     <string name="pref_uiScaling">UI-Skalierungsfaktor</string>
+    <string name="pref_font_size">Schriftgröße</string>
+    <string name="pref_truetype_fonts_title">Scharfe Schriften</string>
+    <string name="pref_truetype_fonts_summary">Scharfe Schriften in jeder Größe. Ab Größe 18 nötig.</string>
     <string name="uiScaling_auto">Automatisch (%1$.2f)</string>
     <string name="pref_screen_keeper">Bildschirm immer eingeschaltet lassen</string>
     <string name="pref_touchpadSensitivity">Empfindlichkeit des virtuellen Touchpads</string>
@@ -30,11 +33,13 @@
     <string name="action_reset_screen_controls">Bildschirmsteuerung zurücksetzen</string>
     <string name="action_show_screen_controls">Bildschirmsteuerung</string>
     <string name="pref_hide_controls">Bildschirmtasten ausblenden</string>
+    <string name="pref_handheld_mode_title">Handheld-Modus</string>
+    <string name="pref_handheld_mode_summary">Für eingebaute Tasten: keine Bildschirmtasten, L1 Radialmenü, R1 Tagebuch, Select rasten.</string>
     <string name="config_was_reset">Statische Konfiguration wurde auf Standardwerte zurückgesetzt</string>
     <string name="user_config_was_reset">Benutzerkonfiguration wurde auf Standardwerte zurückgesetzt</string>
     <string name="user_resources_was_reset">Benutzerressourcen wurden auf Standardwerte zurückgesetzt</string>
     <string name="pref_lang">Spracheinstellungen</string>
-    <string name="pref_encoding">Spielsprache</string>
+    <string name="pref_encoding">Zeichenkodierung</string>
     <string name="pref_encoding_default">win1252</string>
     <string name="btn_opacityPlus">Alpha+</string>
     <string name="btn_opacityMinus">Alpha-</string>
@@ -129,7 +134,7 @@
     <string-array name="pref_encoding_entries">
         <item>Mittel- und Osteuropäisch (win1250)</item>
         <item>Kyrillisch (win1251)</item>
-        <item>Lateinisch (win1252)</item>
+        <item>Latein (win1252)</item>
     </string-array>
     <string-array name="gs_factor_strength_into_hand_to_hand_combat_entries">
         <item>Aus</item>
@@ -182,9 +187,154 @@
     <string name="sdl_exit">Beenden</string>
     <string name="sdl_start_error">Beim Starten der Anwendung ist ein Fehler aufgetreten. Bitte versuche es erneut und/oder installiere die Anwendung neu.\n\nFehler: %1$s</string>
     <string name="navmesh_generating_cache">NAVMESH-CACHE WIRD ERSTELLT</string>
-    <string name="pref_font_size">Schriftgröße</string>
-    <string name="pref_truetype_fonts_title">Scharfe Schriften</string>
-    <string name="pref_truetype_fonts_summary">Die TrueType-Schriften von OpenMW statt der originalen Bitmap-Schriften verwenden. Sie bleiben bei jeder Schriftgröße und UI-Skalierung scharf und sind für Schriftgrößen über 18 nötig.</string>
-    <string name="pref_handheld_mode_title">Handheld-Modus</string>
-    <string name="pref_handheld_mode_summary">Für Geräte mit eingebauten Bedienelementen. Blendet die Bildschirmtasten aus. L1 gedrückt halten für das Radialmenü. R1 öffnet das Tagebuch. Select rastet, oder öffnet in einem Textfeld die Android-Tastatur. L3 zeigt den Zeiger in Menüs. Select gedrückt halten und L3 oder R3 für die Leistungsanzeige.</string>
+
+    <!-- Prüfung des Spieleordners -->
+    <string name="game_files_checking">Spieldateien werden geprüft …</string>
+    <string name="game_files_selection_unchanged">Die bisherige Auswahl wurde nicht geändert.</string>
+    <string name="game_files_storage_unavailable_title">Speicherort nicht verfügbar</string>
+    <string name="game_files_storage_unavailable_message">Der Speicher mit dem Spieleordner ist derzeit nicht verfügbar:\n%1$s\n\nSetze die SD-Karte ein oder warte, bis Android sie eingebunden hat. Die gespeicherte Auswahl bleibt erhalten.</string>
+    <string name="game_files_folder_not_found_title">Ordner nicht gefunden</string>
+    <string name="game_files_folder_not_found_message">Der Spieleordner wurde nicht gefunden:\n%1$s\n\nWurde er verschoben oder umbenannt? Liegt er auf einer SD-Karte, prüfe, ob sie eingesetzt ist.</string>
+    <string name="game_files_access_denied_title">Kein Lesezugriff</string>
+    <string name="game_files_access_denied_message">OpenMW darf diese Datei bzw. diesen Ordner nicht lesen:\n%1$s\n\nPrüfe in den App-Einstellungen, ob die Speicherberechtigung erteilt ist. Ist sie erteilt, erlaubt dieses Gerät keinen direkten Zugriff auf diesen Speicherort; kopiere die Spieldateien dann in den internen Speicher.</string>
+    <string name="game_files_missing_message">Im gewählten Ordner fehlt:\n%1$s\n\nBitte wähle den Ordner, der die Datei „Morrowind.ini“ und das Verzeichnis „Data Files“ enthält.</string>
+    <string name="game_files_read_failed_title">Lesefehler</string>
+    <string name="game_files_read_failed_message">Die Datei konnte nicht gelesen werden:\n%1$s\n(%2$s)</string>
+
+    <!-- Umzug des alten Speicherorts -->
+    <string name="legacy_storage_migration_progress">Spielstände und Einstellungen werden an den neuen Speicherort verschoben…</string>
+    <string name="legacy_storage_migration_done_title">Spielstände verschoben</string>
+    <string name="legacy_storage_migration_conflicts_message">Einige Dateien gab es am alten und am neuen Speicherort. Die Dateien am neuen Speicherort wurden behalten; die abweichenden alten Versionen wurden hier gesichert:\n%1$s</string>
+    <string name="legacy_storage_migration_failed_title">Spielstände nicht verschoben</string>
+    <string name="legacy_storage_migration_no_space_message">Deine Spielstände und Einstellungen in\n%1$s\nkonnten nicht verschoben werden, weil %2$s freier Speicher benötigt werden. Der alte Ordner wurde nicht verändert. Gib Speicherplatz frei und starte OpenMW neu, um es erneut zu versuchen.</string>
+    <string name="legacy_storage_migration_failed_message">Deine Spielstände und Einstellungen in\n%1$s\nkonnten nicht verschoben werden (%2$s). Der alte Ordner wurde nicht verändert. Starte OpenMW neu, um es erneut zu versuchen.</string>
+
+    <!-- Saves folder and swipe to look -->
+    <string name="user_data_dir_title">Ordner für Spielstände</string>
+    <string name="user_data_dir_default_summary">Standard (App-Speicher)</string>
+    <string name="user_data_dir_hint">Spielstände und settings.cfg, z. B. für Syncthing.</string>
+    <string name="user_data_dir_choose">Ordner wählen…</string>
+    <string name="user_data_dir_use_default">Standard-App-Ordner verwenden</string>
+    <string name="user_data_dir_copying">Spielstände und Einstellungen werden kopiert…</string>
+    <string name="user_data_dir_changed_message">Spielstände, Screenshots und Einstellungen (Ordner config mit settings.cfg) werden jetzt hier gespeichert:\n%1$s\n\nAus dem bisherigen Ordner kopierte Dateien: %2$d. Vorhandene Dateien wurden nicht ersetzt, der bisherige Ordner blieb unverändert.\n\nTipp: navmesh.db von der Synchronisierung ausnehmen, das ist eine große Cache-Datei.</string>
+    <string name="user_data_dir_error_title">Ordner für Spielstände nicht geändert</string>
+    <string name="user_data_dir_error_message">OpenMW kann nicht in diesen Ordner schreiben:\n%1$s\n(%2$s)\n\nEs wird weiterhin der bisherige Ordner verwendet.</string>
+    <string name="user_data_dir_unavailable">Der Ordner für Spielstände ist nicht verfügbar oder nicht beschreibbar:\n%1$s\n\nSetze den Speicher ein, prüfe die Speicherberechtigung oder wähle im Launcher einen anderen Ordner.</string>
+    <string name="pref_cheats_enabled_title">Cheats aktivieren</string>
+    <string name="pref_cheats_enabled_summary">Seite im Spiel unter Optionen &gt; Skripte &gt; Cheats für Gold.</string>
+
+    <!-- Launcher home screen -->
+    <string name="launcher_play">Spielen</string>
+    <string name="launcher_up_to_date">Aktuell</string>
+    <string name="launcher_update">Update</string>
+    <string name="launcher_section_game_data">Spieldaten</string>
+    <string name="launcher_section_settings">Einstellungen</string>
+    <string name="launcher_game_data_title">Morrowind</string>
+    <string name="launcher_status_found">Gefunden</string>
+    <string name="launcher_status_missing">Nicht gefunden</string>
+    <string name="launcher_status_not_chosen">Nicht gewählt</string>
+    <string name="launcher_game_data_not_chosen">Wähle den Ordner mit „Data Files“ und Morrowind.ini.</string>
+    <string name="launcher_choose_folder">Ordner wählen</string>
+    <string name="launcher_tile_game_settings_summary">Gameplay, Engine, Erweitert</string>
+    <string name="launcher_tile_graphics">Grafik &amp; Leistung</string>
+    <string name="launcher_tile_graphics_summary">Auflösung, Shader, Bildrate</string>
+    <string name="launcher_tile_controls">Steuerung</string>
+    <string name="launcher_tile_controls_summary">Controller, Touch, Handheld</string>
+    <string name="launcher_tile_audio">Ton</string>
+    <string name="launcher_tile_audio_summary">Doppler-Effekt, Hörerposition</string>
+    <string name="launcher_tile_mods">Mods</string>
+    <string name="launcher_tile_mods_summary">Plugins, Reihenfolge, Groundcover</string>
+    <string name="launcher_tile_help">Hilfe &amp; Info</string>
+    <string name="launcher_tile_help_summary">Über, Zurücksetzen, GitHub</string>
+    <string name="launcher_hint_navigate">Steuerkreuz: navigieren · A: auswählen</string>
+    <string name="launcher_hint_play">START: spielen</string>
+    <string name="launcher_help_github">Projekt auf GitHub</string>
+    <string name="launcher_back">‹ Zurück</string>
+    <string name="launcher_hint_back_play">B: zurück · START: spielen</string>
+    <string name="launcher_on">An</string>
+    <string name="launcher_off">Aus</string>
+    <string name="launcher_section_onscreen">Bildschirmtasten anordnen</string>
+    <string name="launcher_section_areas">Bereiche</string>
+    <string name="launcher_gs_game_mechanics_summary">Kampf, Begleiter, Spielstände</string>
+    <string name="launcher_gs_visuals_summary">Fernlandschaft, Shader, Nebel</string>
+    <string name="launcher_gs_shadows_summary">Schattenwerfer, Qualität, Entfernung</string>
+    <string name="launcher_gs_animations_summary">Bewegung und mehr</string>
+    <string name="launcher_gs_interface_summary">Schrift, Tooltips, Karte</string>
+    <string name="launcher_gs_engine_summary">Bodenbewuchs, NavMesh, Threads</string>
+    <string name="launcher_gs_advanced_summary">Spielstände, Zeichenkodierung, Cheats, Startoptionen</string>
+    <string name="launcher_auto_search">Automatisch</string>
+    <string name="launcher_auto_search_summary">Alles durchsuchen…</string>
+    <string name="launcher_auto_searching">Spieldaten werden auf allen Laufwerken gesucht…</string>
+    <string name="launcher_auto_none_title">Keine Spieldaten gefunden</string>
+    <string name="launcher_auto_none_message">Auf keinem Laufwerk wurde ein Morrowind-Ordner gefunden (mit Morrowind.ini und dem Ordner „Data Files“). Kopiere die Spieldaten auf das Gerät oder wähle den Ordner mit „Ordner wählen“.</string>
+    <string name="launcher_auto_pick">Welche Spieldaten verwenden?</string>
+    <string name="launcher_encoding_summary">Zeichensatz deiner Morrowind-Ausgabe: Latein für Deutsch, Englisch, Französisch u. a., Kyrillisch für Russisch, Mittel- und Osteuropäisch für Polnisch.</string>
+    <string name="pref_right_look_title">Umsehen mit</string>
+    <string name="pref_right_look_summary">Rechter Stick: ein Stick auf dem Bildschirm. Wischfläche: kein Stick, auf freier Fläche wischen.</string>
+    <string name="launcher_hint_values">L1/R1: Wert ändern</string>
+    <string-array name="pref_right_look_entries">
+        <item>Rechter Stick</item>
+        <item>Wischfläche</item>
+    </string-array>
+    <string name="launcher_group_balance">Balance</string>
+    <string name="launcher_group_movement">Bewegung</string>
+    <string name="launcher_group_combat">Kampf</string>
+    <string name="launcher_group_followers">Begleiter</string>
+    <string name="launcher_group_merchants">Händler</string>
+    <string name="launcher_group_npcs">NPCs</string>
+    <string name="launcher_group_gameplay">Gameplay</string>
+    <string name="launcher_group_quicksave">Schnellspeichern</string>
+    <string name="launcher_group_paging">Paging</string>
+    <string name="launcher_group_physics">Spielphysik</string>
+    <string name="launcher_group_shader_options">Shaderoptionen</string>
+    <string name="launcher_group_fog">Nebeloptionen</string>
+    <string name="launcher_group_processing">Processing-Optionen</string>
+    <string name="launcher_group_shadows">Schatten</string>
+    <string name="launcher_group_shadow_types">Schattentypen</string>
+    <string name="launcher_group_shadow_options">Schattenoptionen</string>
+    <string name="launcher_group_animation_types">Animationstypen</string>
+    <string name="launcher_group_transitions">Übergänge</string>
+    <string name="launcher_group_font">Schrift</string>
+    <string name="launcher_group_owned">Besitz</string>
+    <string name="launcher_group_info">Informationsanzeige</string>
+    <string name="launcher_group_design">Design</string>
+    <string name="launcher_group_zoom">Zoom</string>
+    <string name="launcher_group_groundcover">Groundcover</string>
+    <string name="launcher_group_meshes">Meshes</string>
+    <string name="launcher_group_threads">Threadpriorität</string>
+    <string name="launcher_group_framerate">Framerate</string>
+    <string name="launcher_group_resolution">Auflösung</string>
+    <string name="launcher_group_display">Anzeigeoptionen</string>
+    <string name="launcher_group_shader">Shader</string>
+    <string name="launcher_group_interface">Interface</string>
+    <string name="launcher_group_controls">Steuerung</string>
+    <string name="launcher_group_onscreen">On-Screen Layout</string>
+    <string name="launcher_group_sound">Ton-Optionen</string>
+    <string name="launcher_group_saves">Spielstände</string>
+    <string name="launcher_group_language">Kodierung</string>
+    <string name="launcher_group_cheats">Cheats</string>
+    <string name="launcher_group_start">Start</string>
+    <string name="pref_left_move_title">Bewegen mit</string>
+    <string name="pref_left_move_summary">Linker Stick: die Mitte ist dort, wo der Finger im Feld aufsetzt. Frei: überall in der linken Bildschirmhälfte aufsetzen. Fest: die Mitte bleibt immer in der Mitte des Felds.</string>
+    <string-array name="pref_left_move_entries">
+        <item>Linker Stick</item>
+        <item>Linker Stick (frei)</item>
+        <item>Linker Stick (fest)</item>
+    </string-array>
+    <string name="btn_custom_key_add">Eigene Taste +</string>
+    <string name="btn_custom_key_edit">Taste bearbeiten</string>
+    <string name="custom_key_select_first">Tippe zuerst eine eigene Taste an.</string>
+    <string name="custom_key_label_hint">leer = Tastenname</string>
+    <string name="custom_key_key">Taste</string>
+    <string name="custom_key_label">Beschriftung</string>
+    <string name="custom_key_icon">Symbol</string>
+    <string name="custom_key_delete">Löschen</string>
+    <string name="custom_key_menus">In Menüs zeigen (z. B. zum Belegen in Mod-Einstellungen)</string>
+    <string name="gs_best_attack_mode_title">Beste Attacke nach</string>
+    <string name="gs_best_attack_mode_summary">Welche Angriffsart (Hieb, Schlag, Stoß) gewählt wird, wenn in den Spieloptionen die beste Attacke eingeschaltet ist.</string>
+    <string-array name="gs_best_attack_mode_entries">
+        <item>Durchschnitt (OpenMW)</item>
+        <item>Höchster Maximalschaden</item>
+        <item>Höchster Minimalschaden (Original)</item>
+    </string-array>
 </resources>

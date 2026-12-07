@@ -21,6 +21,9 @@
     <string name="pref_shadersDir_default">none</string>
     <string name="pref_gamma">Gamma</string>
     <string name="pref_uiScaling">Facteur d’échelle de l’interface</string>
+    <string name="pref_font_size">Taille de police</string>
+    <string name="pref_truetype_fonts_title">Polices nettes</string>
+    <string name="pref_truetype_fonts_summary">Polices nettes à toutes les tailles. Nécessaires au-delà de la taille 18.</string>
     <string name="uiScaling_auto">Auto (%1$.2f)</string>
     <string name="pref_screen_keeper">Garder l’écran toujours allumé</string>
     <string name="pref_touchpadSensitivity">Sensibilité du pavé tactile virtuel</string>
@@ -30,6 +33,8 @@
     <string name="action_reset_screen_controls">Réinitialiser les commandes à l’écran</string>
     <string name="action_show_screen_controls">Commandes à l’écran</string>
     <string name="pref_hide_controls">Masquer les boutons à l’écran</string>
+    <string name="pref_handheld_mode_title">Mode portable</string>
+    <string name="pref_handheld_mode_summary">Pour les commandes intégrées : pas de boutons à l\'écran, L1 menu radial, R1 journal, Select repos.</string>
     <string name="config_was_reset">La configuration statique a été réinitialisée aux valeurs par défaut</string>
     <string name="user_config_was_reset">La configuration utilisateur a été réinitialisée aux valeurs par défaut</string>
     <string name="user_resources_was_reset">Les ressources utilisateur ont été réinitialisées aux valeurs par défaut</string>
@@ -182,9 +187,154 @@
     <string name="sdl_exit">Quitter</string>
     <string name="sdl_start_error">Une erreur est survenue lors du démarrage de l’application. Veuillez réessayer et/ou réinstaller l’application.\n\nErreur : %1$s</string>
     <string name="navmesh_generating_cache">GÉNÉRATION DU CACHE NAVMESH</string>
-    <string name="pref_font_size">Taille de police</string>
-    <string name="pref_truetype_fonts_title">Polices nettes</string>
-    <string name="pref_truetype_fonts_summary">Utiliser les polices TrueType d’OpenMW au lieu des polices bitmap d’origine. Elles restent nettes à toutes les tailles de police et échelles d’interface, et sont nécessaires au-delà de la taille 18.</string>
-    <string name="pref_handheld_mode_title">Mode portable</string>
-    <string name="pref_handheld_mode_summary">Pour les appareils avec commandes intégrées. Masque les boutons à l’écran. Maintenez L1 pour le menu radial. R1 ouvre le journal. Select fait se reposer, ou ouvre le clavier Android dans un champ de texte. L3 affiche le pointeur dans les menus. Maintenez Select et appuyez sur L3 ou R3 pour l’overlay de performances.</string>
+
+    <!-- Game folder validation -->
+    <string name="game_files_checking">Vérification des fichiers du jeu…</string>
+    <string name="game_files_selection_unchanged">La sélection précédente n’a pas été modifiée.</string>
+    <string name="game_files_storage_unavailable_title">Emplacement de stockage indisponible</string>
+    <string name="game_files_storage_unavailable_message">Le stockage contenant le dossier du jeu n’est pas disponible pour le moment :\n%1$s\n\nInsérez la carte SD ou attendez qu’Android l’ait montée. La sélection enregistrée est conservée.</string>
+    <string name="game_files_folder_not_found_title">Dossier introuvable</string>
+    <string name="game_files_folder_not_found_message">Le dossier du jeu est introuvable :\n%1$s\n\nA-t-il été déplacé ou renommé ? S’il se trouve sur une carte SD, vérifiez que la carte est insérée.</string>
+    <string name="game_files_access_denied_title">Accès en lecture refusé</string>
+    <string name="game_files_access_denied_message">OpenMW n’est pas autorisé à lire ce fichier ou ce dossier :\n%1$s\n\nVérifiez que l’autorisation d’accès au stockage est accordée dans les paramètres de l’application. Si c’est le cas, cet appareil n’autorise pas l’accès direct à cet emplacement ; copiez alors les fichiers du jeu dans le stockage interne.</string>
+    <string name="game_files_missing_message">Il manque dans le dossier sélectionné :\n%1$s\n\nVeuillez sélectionner le dossier contenant le fichier « Morrowind.ini » et le répertoire « Data Files ».</string>
+    <string name="game_files_read_failed_title">Erreur de lecture</string>
+    <string name="game_files_read_failed_message">Impossible de lire le fichier :\n%1$s\n(%2$s)</string>
+
+    <!-- Migration de l'ancien emplacement -->
+    <string name="legacy_storage_migration_progress">Déplacement des sauvegardes et des paramètres vers le nouvel emplacement…</string>
+    <string name="legacy_storage_migration_done_title">Sauvegardes déplacées</string>
+    <string name="legacy_storage_migration_conflicts_message">Certains fichiers existaient à la fois dans l\'ancien et dans le nouvel emplacement. Les fichiers du nouvel emplacement ont été conservés ; les anciennes versions différentes ont été enregistrées ici :\n%1$s</string>
+    <string name="legacy_storage_migration_failed_title">Sauvegardes non déplacées</string>
+    <string name="legacy_storage_migration_no_space_message">Vos sauvegardes et paramètres dans\n%1$s\nn\'ont pas pu être déplacés, car %2$s d\'espace libre sont nécessaires. L\'ancien dossier n\'a pas été modifié. Libérez de l\'espace et redémarrez OpenMW pour réessayer.</string>
+    <string name="legacy_storage_migration_failed_message">Vos sauvegardes et paramètres dans\n%1$s\nn\'ont pas pu être déplacés (%2$s). L\'ancien dossier n\'a pas été modifié. Redémarrez OpenMW pour réessayer.</string>
+
+    <!-- Saves folder and swipe to look -->
+    <string name="user_data_dir_title">Dossier des sauvegardes</string>
+    <string name="user_data_dir_default_summary">Par défaut (stockage de l\'application)</string>
+    <string name="user_data_dir_hint">Sauvegardes et settings.cfg, par ex. pour Syncthing.</string>
+    <string name="user_data_dir_choose">Choisir un dossier…</string>
+    <string name="user_data_dir_use_default">Utiliser le dossier de l\'application</string>
+    <string name="user_data_dir_copying">Copie des sauvegardes et des réglages…</string>
+    <string name="user_data_dir_changed_message">Les sauvegardes, captures d\'écran et réglages (dossier config avec settings.cfg) sont maintenant enregistrés dans :\n%1$s\n\nFichiers copiés depuis l\'ancien dossier : %2$d. Les fichiers existants n\'ont pas été remplacés et l\'ancien dossier n\'a pas été modifié.\n\nAstuce : excluez navmesh.db de la synchronisation, c\'est un gros fichier de cache.</string>
+    <string name="user_data_dir_error_title">Dossier des sauvegardes inchangé</string>
+    <string name="user_data_dir_error_message">OpenMW ne peut pas écrire dans ce dossier :\n%1$s\n(%2$s)\n\nL\'ancien dossier des sauvegardes reste utilisé.</string>
+    <string name="user_data_dir_unavailable">Le dossier des sauvegardes est indisponible ou non accessible en écriture :\n%1$s\n\nInsérez le stockage, vérifiez l\'autorisation de stockage ou choisissez un autre dossier dans le lanceur.</string>
+    <string name="pref_cheats_enabled_title">Activer les triches</string>
+    <string name="pref_cheats_enabled_summary">Page en jeu Options &gt; Scripts &gt; Triches pour obtenir de l\'or.</string>
+
+    <!-- Launcher home screen -->
+    <string name="launcher_play">Jouer</string>
+    <string name="launcher_up_to_date">À jour</string>
+    <string name="launcher_update">Mise à jour</string>
+    <string name="launcher_section_game_data">Données du jeu</string>
+    <string name="launcher_section_settings">Paramètres</string>
+    <string name="launcher_game_data_title">Morrowind</string>
+    <string name="launcher_status_found">Trouvé</string>
+    <string name="launcher_status_missing">Introuvable</string>
+    <string name="launcher_status_not_chosen">Non choisi</string>
+    <string name="launcher_game_data_not_chosen">Choisissez le dossier qui contient Data Files et Morrowind.ini.</string>
+    <string name="launcher_choose_folder">Choisir le dossier</string>
+    <string name="launcher_tile_game_settings_summary">Gameplay, moteur, avancé</string>
+    <string name="launcher_tile_graphics">Graphismes et performances</string>
+    <string name="launcher_tile_graphics_summary">Résolution, shaders, fréquence d\'images</string>
+    <string name="launcher_tile_controls">Commandes</string>
+    <string name="launcher_tile_controls_summary">Manette, tactile, mode portable</string>
+    <string name="launcher_tile_audio">Son</string>
+    <string name="launcher_tile_audio_summary">Effet Doppler, position de l\'auditeur</string>
+    <string name="launcher_tile_mods">Mods</string>
+    <string name="launcher_tile_mods_summary">Plugins, ordre de chargement, végétation</string>
+    <string name="launcher_tile_help">Aide et infos</string>
+    <string name="launcher_tile_help_summary">À propos, réinitialiser, GitHub</string>
+    <string name="launcher_hint_navigate">Croix : naviguer · A : choisir</string>
+    <string name="launcher_hint_play">START : jouer</string>
+    <string name="launcher_help_github">Projet sur GitHub</string>
+    <string name="launcher_back">‹ Retour</string>
+    <string name="launcher_hint_back_play">B : retour · START : jouer</string>
+    <string name="launcher_on">Oui</string>
+    <string name="launcher_off">Non</string>
+    <string name="launcher_section_onscreen">Disposer les boutons à l\'écran</string>
+    <string name="launcher_section_areas">Catégories</string>
+    <string name="launcher_gs_game_mechanics_summary">Combat, compagnons, sauvegardes</string>
+    <string name="launcher_gs_visuals_summary">Terrain lointain, shaders, brouillard</string>
+    <string name="launcher_gs_shadows_summary">Ombres portées, qualité, distance</string>
+    <string name="launcher_gs_animations_summary">Mouvement et plus</string>
+    <string name="launcher_gs_interface_summary">Polices, infobulles, carte</string>
+    <string name="launcher_gs_engine_summary">Végétation, navmesh, threads</string>
+    <string name="launcher_gs_advanced_summary">Sauvegardes, langue, triches, démarrage</string>
+    <string name="launcher_auto_search">Automatique</string>
+    <string name="launcher_auto_search_summary">Tout rechercher…</string>
+    <string name="launcher_auto_searching">Recherche des données du jeu sur tous les lecteurs…</string>
+    <string name="launcher_auto_none_title">Aucune donnée de jeu trouvée</string>
+    <string name="launcher_auto_none_message">Aucun dossier Morrowind n\'a été trouvé (avec Morrowind.ini et un dossier « Data Files »). Copiez les données du jeu sur l\'appareil ou choisissez le dossier avec « Choisir un dossier ».</string>
+    <string name="launcher_auto_pick">Quelles données de jeu utiliser ?</string>
+    <string name="launcher_encoding_summary">Jeu de caractères de votre édition de Morrowind : latin pour le français, l\'anglais, l\'allemand et d\'autres, cyrillique pour le russe, Europe centrale et orientale pour le polonais.</string>
+    <string name="pref_right_look_title">Regarder avec</string>
+    <string name="pref_right_look_summary">Stick droit : un stick à l\'écran. Zone de glissement : pas de stick, glissez sur une zone libre.</string>
+    <string name="launcher_hint_values">L1/R1 : changer la valeur</string>
+    <string-array name="pref_right_look_entries">
+        <item>Stick droit</item>
+        <item>Zone de glissement</item>
+    </string-array>
+    <string name="launcher_group_balance">Équilibre</string>
+    <string name="launcher_group_movement">Déplacement</string>
+    <string name="launcher_group_combat">Combat</string>
+    <string name="launcher_group_followers">Compagnons</string>
+    <string name="launcher_group_merchants">Marchands</string>
+    <string name="launcher_group_npcs">PNJ</string>
+    <string name="launcher_group_gameplay">Gameplay</string>
+    <string name="launcher_group_quicksave">Sauvegardes rapides</string>
+    <string name="launcher_group_paging">Paging</string>
+    <string name="launcher_group_physics">Physique</string>
+    <string name="launcher_group_shader_options">Options de shader</string>
+    <string name="launcher_group_fog">Options de brouillard</string>
+    <string name="launcher_group_processing">Post-traitement</string>
+    <string name="launcher_group_shadows">Ombres</string>
+    <string name="launcher_group_shadow_types">Types d\'ombres</string>
+    <string name="launcher_group_shadow_options">Options d\'ombres</string>
+    <string name="launcher_group_animation_types">Types d\'animation</string>
+    <string name="launcher_group_transitions">Transitions</string>
+    <string name="launcher_group_font">Police</string>
+    <string name="launcher_group_owned">Propriété</string>
+    <string name="launcher_group_info">Informations</string>
+    <string name="launcher_group_design">Apparence</string>
+    <string name="launcher_group_zoom">Zoom</string>
+    <string name="launcher_group_groundcover">Végétation</string>
+    <string name="launcher_group_meshes">Maillages</string>
+    <string name="launcher_group_threads">Threads</string>
+    <string name="launcher_group_framerate">Images/s</string>
+    <string name="launcher_group_resolution">Résolution</string>
+    <string name="launcher_group_display">Affichage</string>
+    <string name="launcher_group_shader">Shaders</string>
+    <string name="launcher_group_interface">Interface</string>
+    <string name="launcher_group_controls">Commandes</string>
+    <string name="launcher_group_onscreen">Disposition à l\'écran</string>
+    <string name="launcher_group_sound">Options sonores</string>
+    <string name="launcher_group_saves">Sauvegardes</string>
+    <string name="launcher_group_language">Langue</string>
+    <string name="launcher_group_cheats">Triches</string>
+    <string name="launcher_group_start">Démarrage</string>
+    <string name="pref_left_move_title">Se déplacer avec</string>
+    <string name="pref_left_move_summary">Stick gauche : centré là où le doigt touche sa zone. Libre : posez le doigt n\'importe où dans la moitié gauche de l\'écran. Fixe : le centre reste toujours au milieu de la zone.</string>
+    <string-array name="pref_left_move_entries">
+        <item>Stick gauche</item>
+        <item>Stick gauche (libre)</item>
+        <item>Stick gauche (fixe)</item>
+    </string-array>
+    <string name="btn_custom_key_add">Touche perso +</string>
+    <string name="btn_custom_key_edit">Modifier la touche</string>
+    <string name="custom_key_select_first">Touchez d\'abord une de vos touches.</string>
+    <string name="custom_key_label_hint">vide = nom de la touche</string>
+    <string name="custom_key_key">Touche</string>
+    <string name="custom_key_label">Libellé</string>
+    <string name="custom_key_icon">Icône</string>
+    <string name="custom_key_delete">Supprimer</string>
+    <string name="custom_key_menus">Afficher dans les menus (p. ex. pour l\'assigner dans les réglages d\'un mod)</string>
+    <string name="gs_best_attack_mode_title">Meilleure attaque selon</string>
+    <string name="gs_best_attack_mode_summary">Quelle attaque (taille, estoc, coup) est utilisée lorsque la meilleure attaque est activée dans les options du jeu.</string>
+    <string-array name="gs_best_attack_mode_entries">
+        <item>Moyenne (OpenMW)</item>
+        <item>Dégâts maximum les plus élevés</item>
+        <item>Dégâts minimum les plus élevés (original)</item>
+    </string-array>
 </resources>

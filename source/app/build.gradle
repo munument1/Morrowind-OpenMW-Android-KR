@@ -8,10 +8,8 @@ apply plugin: 'kotlin-android'
  * calibrated OMWFX chain together behind one build-time verification gate.
  */
 
-// Newer than the latest published permanent APK (5117) and the
-// staged Android KR13 build (5118). No signed APK is published here.
-def openMwVersionCode = 5119
-def openMwAndroidVersionName = '0.51.0-14-KR14'
+def openMwVersionCode = 5120
+def openMwAndroidVersionName = '0.51.0-20-KR15'
 def versionFile = new File(
         project.rootDir,
         'app/src/main/assets/libopenmw/resources/version'
@@ -148,9 +146,9 @@ tasks.register('verifyOpenMwPayload') {
             )
         }
 
-        if (openMwVersionCode != 5119 || calculateVersion() != '0.51.0-14-KR14') {
+        if (openMwVersionCode != 5120 || calculateVersion() != '0.51.0-20-KR15') {
             throw new GradleException(
-                    'OpenMW Android KR14 build identity must be versionName 0.51.0-14-KR14 and versionCode 5119.'
+                    'OpenMW Android final release identity must be versionName 0.51.0-20-KR15 and versionCode 5120.'
             )
         }
 
@@ -181,9 +179,9 @@ tasks.register('verifyOpenMwPayload') {
                 !launcherMainActivity.contains('OpenMW 0.51 Android release runtime:') ||
                 !launcherMainActivity.contains('setContentView(createOpaqueLoadingPanel())') ||
                 !launcherMainActivity.contains('private fun initializeLauncher(savedInstanceState: Bundle?)') ||
-                !launcherMainActivity.contains('private fun isOledLauncherTheme(): Boolean') ||
-                !launcherMainActivity.contains('R.string.action_theme_oled') ||
-                !launcherMainActivity.contains('prefs.getInt(getString(R.string.theme), 0) == 3') ||
+                !launcherMainActivity.contains('private fun showHome()') ||
+                !launcherMainActivity.contains('ui.launcher.LauncherHomeView(this') ||
+                !launcherMainActivity.contains('ui.launcher.LauncherUpdate.check(BuildConfig.VERSION_NAME') ||
                 launcherMainActivity.contains('Gate H5a') ||
                 launcherMainActivity.indexOf('text = "ARM64 \\u2022 v${BuildConfig.VERSION_NAME}"') >
                     launcherMainActivity.indexOf('getString(R.string.about_port_info)')) {
@@ -192,17 +190,33 @@ tasks.register('verifyOpenMwPayload') {
             )
         }
 
-        def launcherStyles = file('src/main/res/values/styles.xml').getText('UTF-8')
-        if (launcherStyles.contains('<item name="android:windowBackground">') ||
-                launcherStyles.contains('<item name="android:colorBackground">') ||
-                launcherStyles.contains('<item name="android:windowIsTranslucent">')) {
+        // The launcher has one brown look (CubeEvil4 style); it does not follow
+        // the system's light or dark mode and never uses a translucent window.
+        // Files from before the redesign that a ZIP update leaves behind. The night
+        // styles and colours would switch the launcher back to the old look.
+        def retiredLauncherFiles = [
+                'src/main/res/values-night/styles.xml',
+                'src/main/res/values-night/colors.xml',
+                'src/main/res/layout/main.xml'
+        ].findAll { file(it).exists() }
+        if (!retiredLauncherFiles.isEmpty()) {
             throw new GradleException(
-                    'OpenMW launcher must keep the original MyTheme/AppCompat DayNight window/background definitions.'
+                    'Delete these files left over from an older launcher version:\n - app/' +
+                    retiredLauncherFiles.join('\n - app/')
             )
         }
-        if (!launcherMainActivity.contains('restoreOriginalLauncherWindowBackground()')) {
+        def launcherStyles = file('src/main/res/values/styles.xml').getText('UTF-8')
+        if (!launcherStyles.contains('<style name="MyTheme.Base" parent="Theme.AppCompat.NoActionBar">') ||
+                !launcherStyles.contains('<item name="android:windowBackground">@color/launcherPanel</item>') ||
+                !launcherStyles.contains('<style name="LauncherDialog"') ||
+                launcherStyles.contains('<item name="android:windowIsTranslucent">')) {
             throw new GradleException(
-                    'OpenMW launcher must restore the original themed window background after the startup loading panel.'
+                    'OpenMW launcher must keep its single brown MyTheme and dialog theme.'
+            )
+        }
+        if (!launcherMainActivity.contains('android.graphics.drawable.ColorDrawable(ui.launcher.LauncherStyle.PANEL)')) {
+            throw new GradleException(
+                    'OpenMW launcher must paint the brown launcher background after the startup loading panel.'
             )
         }
 
@@ -210,9 +224,9 @@ tasks.register('verifyOpenMwPayload') {
         if (!launcherFragmentSettings.contains('prepareControllerTriggerPreference()') ||
                 !launcherFragmentSettings.contains('R.string.controller_trigger_custom_values') ||
                 !launcherFragmentSettings.contains('sharedPref.getString("pref_shadersDir_v2", "") == "modified"') ||
-                !launcherFragmentSettings.contains('sharedPref.getInt(getString(R.string.theme), 0) == 3')) {
+                !launcherFragmentSettings.contains('keepOnlyCategories(arguments?.getStringArrayList(ARG_CATEGORIES))')) {
             throw new GradleException(
-                    'OpenMW 0.51 launcher controller, shader-precision or OLED-theme handling is missing.'
+                    'OpenMW 0.51 launcher controller, shader-precision or launcher-area handling is missing.'
             )
         }
 
@@ -226,8 +240,10 @@ tasks.register('verifyOpenMwPayload') {
                 !launcherSettingsXml.contains('android:summary="@string/pref_nohighp_summary"') ||
                 controllerTooltipsIndex < 0 ||
                 controllerTriggerIndex <= controllerTooltipsIndex ||
-                onScreenControlsIndex <= controllerTriggerIndex ||
-                hideOnScreenButtonsIndex <= onScreenControlsIndex ||
+                hideOnScreenButtonsIndex <= controllerTriggerIndex ||
+                // The on-screen controls editor sits last, under its own heading.
+                onScreenControlsIndex <= hideOnScreenButtonsIndex ||
+                !launcherSettingsXml.contains('android:key="cat_ui_onscreen"') ||
                 launcherSettingsXml.contains('android:key="pref_graphicsLibrary_v2"')) {
             throw new GradleException(
                     'OpenMW 0.51 launcher order or precision explanation is missing from settings.xml.'
@@ -290,7 +306,10 @@ tasks.register('verifyOpenMwPayload') {
                 'pref_shadersDir_entries',
                 'pref_mouse_mode_entries',
                 'gs_shadow_quality_entries',
-                'gs_shadow_distance_entries'
+                'gs_shadow_distance_entries',
+                'pref_right_look_entries',
+                'pref_left_move_entries',
+                'gs_best_attack_mode_entries'
         ]
         def extractArrayItemCounts = { String xml ->
             def counts = [:]
@@ -309,23 +328,7 @@ tasks.register('verifyOpenMwPayload') {
                 ? extractStringKeys(storageChooserBase.getText('UTF-8'))
                 : ([] as Set)
 
-        // Upstream 0.51.0-12 introduced storage access and migration strings.
-        // Android resource fallback supplies English for these new keys until
-        // translations are reviewed; retain strict completeness for legacy keys.
-        def newStorageGeneralKeys = requiredGeneralStringKeys.findAll { key ->
-            key.startsWith('game_files_') || key.startsWith('legacy_storage_migration_')
-        } as Set
-        def newStorageChooserKeys = [
-                'sc_sd_card',
-                'sc_volume_no_path_message',
-                'sc_volume_not_available_message',
-                'sc_volume_not_readable_message',
-                'sc_volume_problem_title',
-                'sc_volume_read_only',
-                'sc_volume_unavailable'
-        ] as Set
-
-        ['de', 'fr', 'pl', 'ru', 'sv'].each { locale ->
+        ['de', 'fr', 'pl', 'ru', 'sv', 'ko'].each { locale ->
             def localeDir = file('src/main/res/values-' + locale)
             def localeGeneralFile = new File(localeDir, 'strings.xml')
             def localePreferencesFile = new File(localeDir, 'launcher_preferences.xml')
@@ -336,8 +339,11 @@ tasks.register('verifyOpenMwPayload') {
             def localeGeneralText = localeGeneralFile.getText('UTF-8')
             def localeGeneralKeys = extractStringKeys(localeGeneralText)
             def localePreferenceKeys = extractStringKeys(localePreferencesFile.getText('UTF-8'))
+            if (locale == 'ko') {
+                localePreferenceKeys += extractStringKeys(new File(localeDir, 'groundcover_051.xml').getText('UTF-8'))
+            }
             def localeArrayItemCounts = extractArrayItemCounts(localeGeneralText)
-            def missingGeneral = requiredGeneralStringKeys - localeGeneralKeys - newStorageGeneralKeys
+            def missingGeneral = requiredGeneralStringKeys - localeGeneralKeys
             def missingPreferences = requiredPreferenceStringKeys - localePreferenceKeys
             def invalidArrays = requiredLocalizedArrays.findAll { arrayName ->
                 !localeArrayItemCounts.containsKey(arrayName) ||
@@ -351,7 +357,7 @@ tasks.register('verifyOpenMwPayload') {
             def storageChooserLocaleKeys = storageChooserLocaleFile.isFile()
                     ? extractStringKeys(storageChooserLocaleFile.getText('UTF-8'))
                     : ([] as Set)
-            def missingStorageChooser = storageChooserKeys - storageChooserLocaleKeys - newStorageChooserKeys
+            def missingStorageChooser = storageChooserKeys - storageChooserLocaleKeys
 
             if (!missingGeneral.isEmpty() || !missingPreferences.isEmpty() ||
                     !invalidArrays.isEmpty() || !missingStorageChooser.isEmpty()) {
@@ -738,8 +744,6 @@ android {
     namespace 'com.libopenmw.openmw'
 
     compileSdk 35
-    // Match the NDK r27d already used for Korean ARM64 native builds;
-    // it also supports 16 KiB ELF page alignment for libhandheld.so.
     ndkVersion '27.3.13750724'
 
     sourceSets {
@@ -747,8 +751,11 @@ android {
             resources {
                 srcDir "wrap/res"
             }
+
+            // Handheld mode and cheats scripts. Kept outside src/main/assets, which is generated and ignored.
             assets {
                 srcDir "src/main/handheld-assets"
+                srcDir "src/main/cheats-assets"
             }
 
             // Do not merge the generated upstream OMWFX VFS overlay.
@@ -758,9 +765,9 @@ android {
     }
 
     defaultConfig {
-        // KR9 standalone has a deliberately distinct app identity. This prevents
-        // the lost KR8 debug-signing key from blocking installation and keeps
-        // /Android/data/com.ast.openmw/ (including existing KR8 saves) untouched.
+        // Both flavors intentionally use the same installed package name. Google Play
+        // can therefore serve the appropriate artifact per form factor while the
+        // shared OpenMW user-data path remains stable.
         applicationId "com.ast.openmw.korean"
 
         versionCode openMwVersionCode
@@ -796,8 +803,8 @@ android {
         }
 
         debug {
-            // Standalone KR9 has its own applicationId; debug/release remain identical
-            // within this separately installed application.
+            // Deliberately no applicationIdSuffix. Debug and release both use
+            // com.ast.openmw, so Android gives both the same app-specific data path.
             debuggable true
         }
     }
@@ -817,6 +824,10 @@ android {
 
         automotive {
             dimension "platform"
+            // Google Play's automatic protection requires minSdk 24. Android
+            // Automotive OS starts at API 28, so no AAOS device is excluded; the
+            // Mainline flavor keeps minSdk 21.
+            minSdk 24
             targetSdk 35
             // Keep Play version codes unique when Mainline and Automotive artifacts
             // are uploaded under the same com.ast.openmw application ID.
@@ -830,6 +841,7 @@ android {
             useLegacyPackaging = true
         }
     }
+
     externalNativeBuild {
         ndkBuild {
             path 'src/main/cpp/Android.mk'
